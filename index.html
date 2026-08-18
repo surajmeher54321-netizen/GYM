@@ -1,0 +1,1687 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  
+  <title>KNOCKOUT GYM | Bhubaneswar, Odisha</title>
+  <meta name="description" content="Knockout Gym is a premier fitness club in IRC Village, Nayapalli, Bhubaneswar offering heavy strength training, athletic conditioning, and private recovery." />
+  <meta name="keywords" content="Knockout Gym Bhubaneswar, Gym in Nayapalli, Fitness Club IRC Village, Strength Training Odisha" />
+  <meta name="theme-color" content="#070709" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- STYLES -->
+  <style>
+    :root {
+      --bg-dark: #070709;
+      --bg-card: rgba(18, 18, 24, 0.65);
+      --bg-card-hover: rgba(26, 26, 36, 0.85);
+      --accent: #FF2A1B;
+      --accent-glow: rgba(255, 42, 27, 0.38);
+      --accent-subtle: rgba(255, 42, 27, 0.12);
+      
+      --text-main: #FFFFFF;
+      --text-muted: #8E8E9A;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-focus: rgba(255, 42, 27, 0.5);
+      
+      --font-display: 'Outfit', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --radius-pill: 9999px;
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-dark); }
+    ::-webkit-scrollbar-thumb { background: #22222c; border-radius: var(--radius-pill); }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+    /* Typography */
+    h1, h2, h3, h4, .font-heading {
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      font-weight: 800;
+    }
+
+    .accent-text {
+      color: var(--accent);
+      background: linear-gradient(135deg, #FF2A1B 0%, #FF6044 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Container */
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 clamp(1.25rem, 4vw, 2.5rem);
+    }
+
+    .section-py {
+      padding: clamp(5rem, 9vw, 8.5rem) 0;
+    }
+
+    /* Badge Pill */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.95rem;
+      border-radius: var(--radius-pill);
+      background: var(--accent-subtle);
+      border: 1px solid rgba(255, 42, 27, 0.3);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto clamp(2.5rem, 5vw, 4rem);
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4.5vw, 3.4rem);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 0.85rem 1.8rem;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.25s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 8px 25px var(--accent-glow);
+    }
+    .btn-primary:hover {
+      background: #ff4033;
+      box-shadow: 0 12px 35px rgba(255, 42, 27, 0.55);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .btn-whatsapp {
+      background: #25D366;
+      color: #fff;
+    }
+    .btn-whatsapp:hover {
+      background: #20bd5a;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(37, 211, 102, 0.35);
+    }
+
+    .btn-sm {
+      padding: 0.6rem 1.3rem;
+      font-size: 0.8rem;
+    }
+
+    /* Clean Glass Cards */
+    .card-glass {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .card-glass:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* ==========================================
+       DRAGGABLE FLOATING WHATSAPP BUTTON
+       ========================================== */
+    #draggable-wa {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 99999;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    #draggable-wa:active {
+      cursor: grabbing;
+    }
+    .wa-float-btn {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.95rem;
+      box-shadow: 0 10px 30px rgba(37, 211, 102, 0.45), 0 0 0 0 rgba(37, 211, 102, 0.5);
+      animation: waPulse 2.5s infinite;
+      position: relative;
+    }
+    @keyframes waPulse {
+      0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6), 0 10px 30px rgba(37, 211, 102, 0.4); }
+      70% { box-shadow: 0 0 0 16px rgba(37, 211, 102, 0), 0 10px 30px rgba(37, 211, 102, 0.4); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0), 0 10px 30px rgba(37, 211, 102, 0.4); }
+    }
+    .wa-float-badge {
+      background: rgba(18, 18, 24, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #fff;
+      pointer-events: none;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+      white-space: nowrap;
+    }
+
+    /* Scroll Progress & Back To Top */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), #ff6a4d);
+      z-index: 10000;
+      width: 0%;
+    }
+    #back-to-top {
+      position: fixed;
+      bottom: 2rem;
+      left: 2rem;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #15151c;
+      border: 1px solid var(--border);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 99;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s;
+    }
+    #back-to-top.visible { opacity: 1; visibility: visible; }
+    #back-to-top:hover { background: var(--accent); border-color: var(--accent); transform: translateY(-3px); }
+
+    /* Navbar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 1.4rem 0;
+      transition: all 0.3s ease;
+    }
+    .navbar.scrolled {
+      padding: 0.9rem 0;
+      background: rgba(7, 7, 9, 0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: #fff;
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+    }
+    .nav-logo i { color: var(--accent); font-size: 1.4rem; }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-link {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+    }
+    .nav-link:hover { color: #fff; }
+
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #fff;
+      font-size: 1.4rem;
+    }
+
+    /* Mobile Menu Drawer */
+    .mobile-menu {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 100%;
+      max-width: 320px;
+      height: 100vh;
+      background: #0d0d12;
+      border-left: 1px solid var(--border);
+      z-index: 1001;
+      padding: 5rem 2rem 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: right 0.35s ease;
+    }
+    .mobile-menu.open { right: 0; }
+    .mobile-nav-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+    .mobile-nav-links a {
+      color: #fff;
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .menu-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(5px);
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s;
+    }
+    .menu-overlay.active { opacity: 1; visibility: visible; }
+
+    /* ==========================================
+       HERO (3D INTERACTIVE THREE.JS)
+       ========================================== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6rem 0 3rem;
+      overflow: hidden;
+    }
+    #hero-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: auto;
+    }
+    .hero-glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(7, 7, 9, 0.2) 0%, rgba(7, 7, 9, 0.85) 75%, var(--bg-dark) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 840px;
+      margin: 0 auto;
+      pointer-events: none;
+    }
+    .hero-interactive { pointer-events: auto; }
+    .hero-title {
+      font-size: clamp(2.8rem, 7.5vw, 5.8rem);
+      margin-bottom: 1.25rem;
+      line-height: 0.95;
+    }
+    .hero-sub {
+      color: var(--text-muted);
+      font-size: clamp(1rem, 1.8vw, 1.25rem);
+      max-width: 580px;
+      margin: 0 auto 2.2rem;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ==========================================
+       ABOUT & STATS
+       ========================================== */
+    .about-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(2.5rem, 5vw, 4.5rem);
+      align-items: center;
+    }
+    .about-img-box {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .about-img-box img {
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+      display: block;
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-top: 2.5rem;
+    }
+    .stat-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.4rem;
+      text-align: center;
+    }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 0.2rem;
+    }
+    .stat-lbl {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* ==========================================
+       FACILITIES (CLEAN 6 PILLARS)
+       ========================================== */
+    .facilities-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .f-card {
+      padding: 2.2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .f-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px -10px var(--accent-glow);
+    }
+    .f-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-subtle);
+      border: 1px solid rgba(255, 42, 27, 0.2);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      margin-bottom: 1.5rem;
+    }
+    .f-title {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+    }
+    .f-desc {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+
+    /* ==========================================
+       COACHES
+       ========================================== */
+    .coaches-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.75rem;
+    }
+    .c-card {
+      overflow: hidden;
+    }
+    .c-card:hover {
+      border-color: rgba(255, 255, 255, 0.3);
+      transform: translateY(-6px);
+    }
+    .c-photo {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    .c-card:hover .c-photo {
+      transform: scale(1.05);
+    }
+    .c-info {
+      padding: 1.4rem;
+    }
+    .c-name {
+      font-size: 1.25rem;
+      margin-bottom: 0.25rem;
+    }
+    .c-role {
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.4rem;
+    }
+    .c-meta {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    /* ==========================================
+       PRICING TIERS
+       ========================================== */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+      align-items: center;
+    }
+    .p-card {
+      padding: 2.5rem 2rem;
+      position: relative;
+    }
+    .p-card.popular {
+      background: #13131b;
+      border: 2px solid var(--accent);
+      box-shadow: 0 20px 50px -15px var(--accent-glow);
+      padding: 3.2rem 2.2rem;
+    }
+    .p-tag {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 0.3rem 1rem;
+      border-radius: var(--radius-pill);
+      letter-spacing: 0.1em;
+    }
+    .p-tier { font-size: 1.35rem; margin-bottom: 0.25rem; }
+    .p-price-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 0.3rem;
+      margin: 1.5rem 0 1.75rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .p-curr { font-size: 1.4rem; font-weight: 700; color: var(--text-muted); }
+    .p-num { font-family: var(--font-display); font-size: 2.8rem; font-weight: 900; }
+    .p-period { color: var(--text-muted); font-size: 0.85rem; }
+    .p-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-bottom: 2rem;
+    }
+    .p-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.9rem;
+      color: #D1D1DB;
+    }
+    .p-list i { color: var(--accent); font-size: 0.8rem; }
+
+    /* ==========================================
+       BEFORE / AFTER SLIDER
+       ========================================== */
+    .ba-slider {
+      position: relative;
+      width: 100%;
+      max-width: 860px;
+      height: 480px;
+      margin: 0 auto;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      user-select: none;
+    }
+    .ba-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .ba-before-wrap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 50%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 2;
+    }
+    .ba-handle {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: #fff;
+      z-index: 3;
+      cursor: ew-resize;
+      transform: translateX(-50%);
+    }
+    .ba-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 15px var(--accent-glow);
+    }
+    .ba-label {
+      position: absolute;
+      bottom: 1.25rem;
+      padding: 0.35rem 0.85rem;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(8px);
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      z-index: 4;
+    }
+    .ba-label.l { left: 1.25rem; }
+    .ba-label.r { right: 1.25rem; }
+
+    /* ==========================================
+       GALLERY & LIGHTBOX
+       ========================================== */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+    .g-item {
+      height: 260px;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .g-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .g-item:hover img {
+      transform: scale(1.08);
+    }
+
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.95);
+      backdrop-filter: blur(15px);
+      z-index: 999999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s;
+    }
+    #lightbox.active { opacity: 1; visibility: visible; }
+    #lightbox-img {
+      max-width: 90%;
+      max-height: 85vh;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+    .lightbox-x {
+      position: absolute;
+      top: 2rem;
+      right: 2.5rem;
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 2rem;
+      cursor: pointer;
+    }
+
+    /* ==========================================
+       LOCATION & DIRECT CONTACT
+       ========================================== */
+    .location-banner {
+      background: linear-gradient(135deg, #13131c 0%, #0a0a0e 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: clamp(2.5rem, 5vw, 4rem);
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.25rem;
+      margin-bottom: 1.6rem;
+    }
+    .info-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-subtle);
+      border: 1px solid rgba(255, 42, 27, 0.25);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+    .info-lbl {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.2rem;
+    }
+    .info-val {
+      color: #fff;
+      font-weight: 600;
+      font-size: 1.05rem;
+      line-height: 1.5;
+    }
+
+    .direct-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+
+    .location-map-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      text-align: center;
+    }
+    .map-pin-pulse {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--accent-subtle);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin: 0 auto 1.25rem;
+      box-shadow: 0 0 25px var(--accent-glow);
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 4rem 0 2rem;
+      background: #040406;
+    }
+    .footer-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .footer-bottom {
+      padding-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .pricing-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+      .about-wrap, .location-banner { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: block; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats-row { grid-template-columns: 1fr; }
+      .ba-slider { height: 350px; }
+    }
+    @media (max-width: 480px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Scroll Progress -->
+  <div id="scroll-progress"></div>
+
+  <!-- Back to Top Button (Left Bottom) -->
+  <button id="back-to-top" aria-label="Scroll to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+  <!-- ==========================================
+       DRAGGABLE FLOATING WHATSAPP BUTTON
+       ========================================== -->
+  <div id="draggable-wa">    
+    <div class="wa-float-btn">
+      <i class="fa-brands fa-whatsapp"></i>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       STICKY NAVBAR
+       ========================================== -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-wrap">
+      <a href="#home" class="nav-logo">
+        <i class="fa-solid fa-dumbbell"></i>
+        <span>KNOCKOUT</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#facilities" class="nav-link">Facilities</a></li>
+        <li><a href="#coaches" class="nav-link">Coaches</a></li>
+        <li><a href="#pricing" class="nav-link">Membership</a></li>
+        <li><a href="#results" class="nav-link">Results</a></li>
+        <li><a href="#location" class="nav-link">Location</a></li>
+      </ul>
+
+      <div class="nav-cta">
+        <a href="javascript:void(0)" onclick="openWhatsAppDirect('Membership Inquiry')" class="btn btn-primary btn-sm">
+          <i class="fa-brands fa-whatsapp"></i> JOIN NOW
+        </a>
+      </div>
+
+      <button class="hamburger" id="menu-btn" aria-label="Toggle menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </nav>
+
+  <!-- Mobile Drawer -->
+  <div class="menu-overlay" id="overlay"></div>
+  <div class="mobile-menu" id="drawer">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <span class="nav-logo"><i class="fa-solid fa-dumbbell"></i> <span>KNOCKOUT</span></span>
+      <button id="close-drawer" style="background:none; border:none; color:#fff; font-size:1.4rem;"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a href="#about" class="m-link">About</a></li>
+      <li><a href="#facilities" class="m-link">Facilities</a></li>
+      <li><a href="#coaches" class="m-link">Coaches</a></li>
+      <li><a href="#pricing" class="m-link">Membership</a></li>
+      <li><a href="#results" class="m-link">Results</a></li>
+      <li><a href="#location" class="m-link">Location</a></li>
+    </ul>
+    <a href="javascript:void(0)" onclick="openWhatsAppDirect('Membership Inquiry'); closeMenu();" class="btn btn-primary" style="width: 100%; text-align: center;">
+      <i class="fa-brands fa-whatsapp"></i> JOIN ON WHATSAPP
+    </a>
+  </div>
+
+  <!-- ==========================================
+       HERO (3D INTERACTIVE THREE.JS)
+       ========================================== -->
+  <section class="hero" id="home">
+    <canvas id="hero-canvas"></canvas>
+    <div class="hero-glow"></div>
+
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-interactive">
+          <div class="pill gsap-hero"><i class="fa-solid fa-bolt"></i> PREMIER PERFORMANCE CLUB • BHUBANESWAR</div>
+          <h1 class="hero-title gsap-hero">
+            BUILD YOUR <br />
+            <span class="accent-text">KNOCKOUT</span> PHYSIQUE.
+          </h1>
+          <p class="hero-sub gsap-hero">
+            Elite strength machinery, Olympic conditioning, and high-performance training at IRC Village, Nayapalli.
+          </p>
+          <div class="hero-btns gsap-hero">
+            <a href="javascript:void(0)" onclick="openWhatsAppDirect('Trial Session')" class="btn btn-primary">
+              <i class="fa-brands fa-whatsapp"></i>
+              <span>BOOK A FREE TRIAL</span>
+            </a>
+            <a href="#pricing" class="btn btn-secondary">
+              <span>EXPLORE PLANS</span>
+              <i class="fa-solid fa-arrow-down"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       ABOUT & STATS
+       ========================================== -->
+  <section class="section-py" id="about">
+    <div class="container">
+      <div class="about-wrap">
+        <div class="about-img-box gsap-reveal">
+          <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=900&auto=format&fit=crop" alt="Knockout Gym Sanctuary" loading="lazy" />
+        </div>
+        <div class="gsap-reveal">
+          <div class="pill"><i class="fa-solid fa-shield-halved"></i> THE SANCTUARY</div>
+          <h2 class="section-title">ENGINEERED FOR PEAK OUTPUT.</h2>
+          <p style="color: var(--text-muted); font-size: 1.05rem; margin-bottom: 1.25rem;">
+            Located in the heart of Nayapalli, <strong>KNOCKOUT GYM</strong> is engineered for individuals who take their physique and athletic capacity seriously.
+          </p>
+          
+          <div class="stats-row">
+            <div class="stat-box">
+              <div class="stat-num"><span class="counter" data-target="500">0</span>+</div>
+              <div class="stat-lbl">Athletes</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num"><span class="counter" data-target="10">0</span>+</div>
+              <div class="stat-lbl">Coaches</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num"><span class="counter" data-target="24">0</span>/7</div>
+              <div class="stat-lbl">Access</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       FACILITIES (CLEAN 6 PILLARS)
+       ========================================== -->
+  <section class="section-py" id="facilities" style="background: #09090d;">
+    <div class="container">
+      <div class="section-header gsap-reveal">
+        <div class="pill"><i class="fa-solid fa-layer-group"></i> INFRASTRUCTURE</div>
+        <h2 class="section-title">THE PERFORMANCE FLOOR.</h2>
+        <p class="section-desc">Zero clutter. Only elite, precision-engineered training zones.</p>
+      </div>
+
+      <div class="facilities-grid">
+        <div class="card-glass f-card gsap-reveal">
+          <div class="f-icon"><i class="fa-solid fa-dumbbell"></i></div>
+          <h3 class="f-title">Heavy Strength</h3>
+          <p class="f-desc">Hammer Strength ISO-lateral gear, calibrated steel plates, and custom dumbbells up to 60kg.</p>
+        </div>
+
+        <div class="card-glass f-card gsap-reveal">
+          <div class="f-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+          <h3 class="f-title">Biometric Cardio</h3>
+          <p class="f-desc">Curved treadmills, StairMasters, and SkiErgs equipped with live physiological metrics.</p>
+        </div>
+
+        <div class="card-glass f-card gsap-reveal">
+          <div class="f-icon"><i class="fa-solid fa-person-running"></i></div>
+          <h3 class="f-title">Olympic Turf Track</h3>
+          <p class="f-desc">Full sprint turf, weighted prowler sleds, kettlebells, and plyometric boxes.</p>
+        </div>
+
+        <div class="card-glass f-card gsap-reveal">
+          <div class="f-icon"><i class="fa-solid fa-spa"></i></div>
+          <h3 class="f-title">Thermal Recovery</h3>
+          <p class="f-desc">Infrared saunas, cold plunge suites, and percussion therapy stations for muscle repair.</p>
+        </div>
+
+        <div class="card-glass f-card gsap-reveal">
+          <div class="f-icon"><i class="fa-solid fa-user-ninja"></i></div>
+          <h3 class="f-title">Private Coaching</h3>
+          <p class="f-desc">Dedicated 1-on-1 kinetic assessment, posture alignment, and tailored progressive programming.</p>
+        </div>
+
+        <div class="card-glass f-card gsap-reveal">
+          <div class="f-icon"><i class="fa-solid fa-shower"></i></div>
+          <h3 class="f-title">Luxury Lockers</h3>
+          <p class="f-desc">Rainfall showers, private keypad lockers, organic amenities, and fresh towel service.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       COACHES
+       ========================================== -->
+  <section class="section-py" id="coaches">
+    <div class="container">
+      <div class="section-header gsap-reveal">
+        <div class="pill"><i class="fa-solid fa-medal"></i> LEADERSHIP</div>
+        <h2 class="section-title">MEET YOUR COACHES.</h2>
+        <p class="section-desc">Certified exercise scientists dedicated to your transformation.</p>
+      </div>
+
+      <div class="coaches-grid">
+        <div class="card-glass c-card gsap-reveal">
+          <img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?q=80&w=600&auto=format&fit=crop" alt="Head Coach" class="c-photo" loading="lazy" />
+          <div class="c-info">
+            <h3 class="c-name">RAHUL SHARMA</h3>
+            <div class="c-role">Head Strength Coach</div>
+            <div class="c-meta">8+ Years • Hypertrophy & Power</div>
+          </div>
+        </div>
+
+        <div class="card-glass c-card gsap-reveal">
+          <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?q=80&w=600&auto=format&fit=crop" alt="Coach Ananya" class="c-photo" loading="lazy" />
+          <div class="c-info">
+            <h3 class="c-name">ANANYA ROY</h3>
+            <div class="c-role">Conditioning Specialist</div>
+            <div class="c-meta">6+ Years • Biomechanics & HIIT</div>
+          </div>
+        </div>
+
+        <div class="card-glass c-card gsap-reveal">
+          <img src="https://images.unsplash.com/photo-1577221084712-45b0445d2b00?q=80&w=600&auto=format&fit=crop" alt="Coach Vikram" class="c-photo" loading="lazy" />
+          <div class="c-info">
+            <h3 class="c-name">VIKRAM MALHOTRA</h3>
+            <div class="c-role">Olympic Lifting Coach</div>
+            <div class="c-meta">10+ Years • Powerlifting & Rehab</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       MEMBERSHIP / PRICING (DIRECT WHATSAPP BOOKING)
+       ========================================== -->
+  <section class="section-py" id="pricing" style="background: #09090d;">
+    <div class="container">
+      <div class="section-header gsap-reveal">
+        <div class="pill"><i class="fa-solid fa-gem"></i> MEMBERSHIP</div>
+        <h2 class="section-title">CHOOSE YOUR TIER.</h2>
+        <p class="section-desc">Zero hidden fees. Full freedom to upgrade or pause anytime.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- Basic -->
+        <div class="card-glass p-card gsap-reveal">
+          <h3 class="p-tier">BASIC</h3>
+          <p style="color: var(--text-muted); font-size: 0.85rem;">Essential access for independent lifters.</p>
+          <div class="p-price-wrap">
+            <span class="p-curr">₹</span>
+            <span class="p-num">999</span>
+            <span class="p-period">/ month</span>
+          </div>
+          <ul class="p-list">
+            <li><i class="fa-solid fa-check"></i> Gym & Free Weights Access</li>
+            <li><i class="fa-solid fa-check"></i> Cardio Zone Access</li>
+            <li><i class="fa-solid fa-check"></i> Locker & Shower Facilities</li>
+          </ul>
+          <a href="javascript:void(0)" onclick="openWhatsAppDirect('Basic Plan (₹999/mo)')" class="btn btn-secondary" style="width: 100%;">
+            <i class="fa-brands fa-whatsapp"></i> JOIN BASIC
+          </a>
+        </div>
+
+        <!-- Pro (Popular) -->
+        <div class="card-glass p-card popular gsap-reveal">
+          <div class="p-tag">MOST POPULAR</div>
+          <h3 class="p-tier">PRO</h3>
+          <p style="color: var(--text-muted); font-size: 0.85rem;">The complete athlete training experience.</p>
+          <div class="p-price-wrap">
+            <span class="p-curr">₹</span>
+            <span class="p-num">1,499</span>
+            <span class="p-period">/ month</span>
+          </div>
+          <ul class="p-list">
+            <li><i class="fa-solid fa-check"></i> Unlimited Gym & Turf Access</li>
+            <li><i class="fa-solid fa-check"></i> Floor Trainer Guidance</li>
+            <li><i class="fa-solid fa-check"></i> Monthly InBody Body Composition</li>
+            <li><i class="fa-solid fa-check"></i> Sauna & Recovery Suite Access</li>
+          </ul>
+          <a href="javascript:void(0)" onclick="openWhatsAppDirect('Pro Plan (₹1,499/mo)')" class="btn btn-primary" style="width: 100%;">
+            <i class="fa-brands fa-whatsapp"></i> CHOOSE PRO
+          </a>
+        </div>
+
+        <!-- Elite -->
+        <div class="card-glass p-card gsap-reveal">
+          <h3 class="p-tier">ELITE</h3>
+          <p style="color: var(--text-muted); font-size: 0.85rem;">Dedicated 1-on-1 personal coaching.</p>
+          <div class="p-price-wrap">
+            <span class="p-curr">₹</span>
+            <span class="p-num">2,499</span>
+            <span class="p-period">/ month</span>
+          </div>
+          <ul class="p-list">
+            <li><i class="fa-solid fa-check"></i> 1-on-1 Dedicated Coach</li>
+            <li><i class="fa-solid fa-check"></i> Custom Nutrition & Macro Plan</li>
+            <li><i class="fa-solid fa-check"></i> 24/7 VIP Gym Access</li>
+            <li><i class="fa-solid fa-check"></i> Cold Plunge & Full Recovery</li>
+          </ul>
+          <a href="javascript:void(0)" onclick="openWhatsAppDirect('Elite Plan (₹2,499/mo)')" class="btn btn-secondary" style="width: 100%;">
+            <i class="fa-brands fa-whatsapp"></i> JOIN ELITE
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       RESULTS (INTERACTIVE BEFORE/AFTER)
+       ========================================== -->
+  <section class="section-py" id="results">
+    <div class="container">
+      <div class="section-header gsap-reveal">
+        <div class="pill"><i class="fa-solid fa-chart-simple"></i> PROOF OF WORK</div>
+        <h2 class="section-title">REAL RESULTS.</h2>
+        <p class="section-desc">Drag the interactive slider to view 16-week athlete progression.</p>
+      </div>
+
+      <div class="ba-slider gsap-reveal" id="ba-box">
+        <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?q=80&w=900&auto=format&fit=crop" alt="After Transformation" class="ba-img" />
+        
+        <div class="ba-before-wrap" id="ba-wrap">
+          <img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?q=80&w=900&auto=format&fit=crop" alt="Before Transformation" class="ba-img" />
+        </div>
+
+        <div class="ba-handle" id="ba-bar">
+          <div class="ba-btn"><i class="fa-solid fa-left-right"></i></div>
+        </div>
+
+        <div class="ba-label l">BEFORE</div>
+        <div class="ba-label r">AFTER (16 WEEKS)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       GALLERY
+       ========================================== -->
+  <section class="section-py" style="background: #09090d;">
+    <div class="container">
+      <div class="gallery-grid">
+        <div class="g-item gsap-reveal" onclick="showLightbox(0)">
+          <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=700&auto=format&fit=crop" alt="Knockout Gym Floor" loading="lazy" />
+        </div>
+        <div class="g-item gsap-reveal" onclick="showLightbox(1)">
+          <img src="https://images.unsplash.com/photo-1584735935682-2f2b69dff9d2?q=80&w=700&auto=format&fit=crop" alt="Free Weights Area" loading="lazy" />
+        </div>
+        <div class="g-item gsap-reveal" onclick="showLightbox(2)">
+          <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?q=80&w=700&auto=format&fit=crop" alt="Cardio Arena" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-x" aria-label="Close image"><i class="fa-solid fa-xmark"></i></button>
+    <img id="lightbox-img" src="" alt="Enlarged preview" />
+  </div>
+
+  <!-- ==========================================
+       LOCATION & DIRECT CONTACT
+       ========================================== -->
+  <section class="section-py" id="location">
+    <div class="container">
+      <div class="location-banner gsap-reveal">
+        <!-- Info Column -->
+        <div>
+          <div class="pill"><i class="fa-solid fa-location-dot"></i> LOCATION & VISITING HOURS</div>
+          <h2 style="font-size: clamp(2rem, 3.5vw, 2.8rem); margin-bottom: 1.5rem;">VISIT KNOCKOUT</h2>
+
+          <div class="info-row">
+            <div class="info-icon"><i class="fa-solid fa-map-pin"></i></div>
+            <div>
+              <div class="info-lbl">Club Address</div>
+              <div class="info-val">
+                Plot No: N5/531, Block N5, IRC Village,<br />
+                Nayapalli, Bhubaneswar, Odisha 751015
+              </div>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-icon"><i class="fa-solid fa-clock"></i></div>
+            <div>
+              <div class="info-lbl">Opening Hours</div>
+              <div class="info-val">5:00 AM - 10:00 PM (Monday - Sunday)</div>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
+            <div>
+              <div class="info-lbl">Direct Call & WhatsApp</div>
+              <div class="info-val">+91 97771 45276</div>
+            </div>
+          </div>
+
+          <div class="direct-actions">
+            <a href="tel:+919777145276" class="btn btn-secondary">
+              <i class="fa-solid fa-phone"></i> CALL NOW
+            </a>
+            <a href="javascript:void(0)" onclick="openWhatsAppDirect('Visiting Knockout Gym')" class="btn btn-whatsapp">
+              <i class="fa-brands fa-whatsapp"></i> CHAT ON WHATSAPP
+            </a>
+            <a href="https://share.google/Ly9y9SeqMAhKftaWp" target="_blank" rel="noopener" class="btn btn-primary">
+              <i class="fa-solid fa-diamond-turn-right"></i> GET DIRECTIONS
+            </a>
+          </div>
+        </div>
+
+        <!-- Google Maps Direct Card -->
+        <div class="location-map-card">
+          <div class="map-pin-pulse">
+            <i class="fa-solid fa-location-dot"></i>
+          </div>
+          <h3 style="font-size: 1.35rem; margin-bottom: 0.5rem;">BHUBANESWAR CLUB PIN</h3>
+          <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 1.5rem; line-height: 1.6;">
+            Plot N5/531, IRC Village, Nayapalli.<br />
+            Click below to open Google Maps for real-time live navigation and location view.
+          </p>
+          <a href="https://share.google/Ly9y9SeqMAhKftaWp" target="_blank" rel="noopener" class="btn btn-secondary" style="width: 100%;">
+            <i class="fa-solid fa-map-location-dot"></i> OPEN IN GOOGLE MAPS
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       FOOTER
+       ========================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-wrap">
+        <div>
+          <a href="#home" class="nav-logo" style="margin-bottom: 0.6rem;">
+            <i class="fa-solid fa-dumbbell"></i>
+            <span>KNOCKOUT GYM</span>
+          </a>
+          <p style="color: var(--text-muted); font-size: 0.85rem; max-width: 320px;">
+            Plot N5/531, IRC Village, Nayapalli, Bhubaneswar, Odisha 751015
+          </p>
+        </div>
+        <div style="display: flex; gap: 1.5rem; flex-wrap: wrap;">
+          <a href="#about" class="nav-link">About</a>
+          <a href="#facilities" class="nav-link">Facilities</a>
+          <a href="#pricing" class="nav-link">Pricing</a>
+          <a href="#location" class="nav-link">Location</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>&copy; <span id="year">2026</span> KNOCKOUT GYM. All Rights Reserved.</div>
+        <div>Nayapalli, Bhubaneswar • Designed for Performance.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       JAVASCRIPT LOGIC
+       ========================================== -->
+  <script>
+    /* ------------------------------------------
+       1. GYM CONFIGURATION
+       ------------------------------------------ */
+    const GYM_DATA = {
+      GYM_NAME: "Knockout",
+      ADDRESS: "Plot No: N5/531, Block N5, IRC Village, Nayapalli, Bhubaneswar, Odisha 751015",
+      PHONE: "+91 97771 45276",
+      WHATSAPP: "919777145276",
+      GOOGLE_MAPS_LINK: "https://share.google/Ly9y9SeqMAhKftaWp"
+    };
+
+    const GALLERY_PICS = [
+      "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1584735935682-2f2b69dff9d2?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1540497077202-7c8a3999166f?q=80&w=1200&auto=format&fit=crop"
+    ];
+
+    // Direct WhatsApp Opener with Pre-filled Message
+    function openWhatsAppDirect(subject) {
+      const msg = encodeURIComponent(`Hello ${GYM_DATA.GYM_NAME}! I'm interested in: ${subject}. Please share details!`);
+      window.open(`https://wa.me/${GYM_DATA.WHATSAPP}?text=${msg}`, '_blank');
+    }
+
+    /* ------------------------------------------
+       2. DRAGGABLE FLOATING WHATSAPP ICON
+       ------------------------------------------ */
+    function initDraggableWhatsApp() {
+      const wa = document.getElementById('draggable-wa');
+      if (!wa) return;
+
+      let isDragging = false;
+      let hasMoved = false;
+      let startX, startY, initialLeft, initialTop;
+
+      const getCoords = (e) => (e.touches && e.touches.length > 0) ? e.touches[0] : e;
+
+      const onStart = (e) => {
+        isDragging = true;
+        hasMoved = false;
+        const coords = getCoords(e);
+        startX = coords.clientX;
+        startY = coords.clientY;
+
+        const rect = wa.getBoundingClientRect();
+        initialLeft = rect.left;
+        initialTop = rect.top;
+
+        wa.style.transition = 'none';
+        wa.style.bottom = 'auto';
+        wa.style.right = 'auto';
+        wa.style.left = `${initialLeft}px`;
+        wa.style.top = `${initialTop}px`;
+      };
+
+      const onMove = (e) => {
+        if (!isDragging) return;
+        const coords = getCoords(e);
+        const dx = coords.clientX - startX;
+        const dy = coords.clientY - startY;
+
+        if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
+          hasMoved = true;
+        }
+
+        let newX = initialLeft + dx;
+        let newY = initialTop + dy;
+
+        // Viewport bounds clamping
+        const pad = 12;
+        const maxW = window.innerWidth - wa.offsetWidth - pad;
+        const maxH = window.innerHeight - wa.offsetHeight - pad;
+
+        newX = Math.max(pad, Math.min(newX, maxW));
+        newY = Math.max(pad, Math.min(newY, maxH));
+
+        wa.style.left = `${newX}px`;
+        wa.style.top = `${newY}px`;
+      };
+
+      const onEnd = () => {
+        if (!isDragging) return;
+        isDragging = false;
+        wa.style.transition = 'box-shadow 0.3s ease, transform 0.2s ease';
+      };
+
+      // Mouse Listeners
+      wa.addEventListener('mousedown', onStart);
+      window.addEventListener('mousemove', onMove);
+      window.addEventListener('mouseup', onEnd);
+
+      // Touch Listeners (Mobile)
+      wa.addEventListener('touchstart', onStart, { passive: true });
+      window.addEventListener('touchmove', onMove, { passive: true });
+      window.addEventListener('touchend', onEnd);
+
+      // Click: Sirf tabhi open hoga agar drag na kiya gaya ho
+      wa.addEventListener('click', (e) => {
+        if (hasMoved) {
+          e.preventDefault();
+          return;
+        }
+        openWhatsAppDirect('Joining Knockout Gym');
+      });
+    }
+
+    /* ------------------------------------------
+       3. THREE.JS 3D CINEMATIC HERO
+       ------------------------------------------ */
+    function init3D() {
+      const canvas = document.getElementById('hero-canvas');
+      if (!canvas) return;
+
+      try {
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x070709, 0.04);
+
+        const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.set(0, 0, 8);
+
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+
+        // Lighting
+        scene.add(new THREE.AmbientLight(0xffffff, 0.8));
+        const dirLight = new THREE.DirectionalLight(0xffffff, 2.2);
+        dirLight.position.set(4, 6, 4);
+        scene.add(dirLight);
+
+        const redLight = new THREE.PointLight(0xff2a1b, 4.5, 18);
+        redLight.position.set(-3, 2, 3);
+        scene.add(redLight);
+
+        // Metallic Materials
+        const darkMetal = new THREE.MeshStandardMaterial({ color: 0x16161e, metalness: 0.9, roughness: 0.2 });
+        const chrome = new THREE.MeshStandardMaterial({ color: 0xd8d8e2, metalness: 0.95, roughness: 0.1 });
+        const accentMat = new THREE.MeshStandardMaterial({ color: 0xff2a1b, metalness: 0.8, roughness: 0.3, emissive: 0x280500 });
+
+        // 3D Dumbbell Assembly
+        const mainGroup = new THREE.Group();
+
+        // Handle
+        const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 3.4, 32), chrome);
+        handle.rotation.z = Math.PI / 2;
+        mainGroup.add(handle);
+
+        // Plates
+        const addPlateSet = (side) => {
+          const x = side * 1.8;
+          const p1 = new THREE.Mesh(new THREE.CylinderGeometry(1.35, 1.35, 0.22, 32), darkMetal);
+          p1.rotation.z = Math.PI / 2;
+          p1.position.x = x;
+          mainGroup.add(p1);
+
+          const r = new THREE.Mesh(new THREE.TorusGeometry(1.15, 0.025, 16, 32), accentMat);
+          r.rotation.y = Math.PI / 2;
+          r.position.x = x + (side * 0.12);
+          mainGroup.add(r);
+
+          const p2 = new THREE.Mesh(new THREE.CylinderGeometry(1.05, 1.05, 0.18, 32), darkMetal);
+          p2.rotation.z = Math.PI / 2;
+          p2.position.x = x + (side * 0.23);
+          mainGroup.add(p2);
+        };
+        addPlateSet(1);
+        addPlateSet(-1);
+
+        // Orbital Ring
+        const orbit = new THREE.Mesh(new THREE.TorusGeometry(2.6, 0.02, 16, 64), accentMat);
+        orbit.rotation.x = Math.PI / 3;
+        mainGroup.add(orbit);
+
+        scene.add(mainGroup);
+
+        // Ambient Floating Particles
+        const count = 180;
+        const geom = new THREE.BufferGeometry();
+        const pos = new Float32Array(count * 3);
+        for (let i = 0; i < count * 3; i += 3) {
+          pos[i] = (Math.random() - 0.5) * 12;
+          pos[i+1] = (Math.random() - 0.5) * 8;
+          pos[i+2] = (Math.random() - 0.5) * 10;
+        }
+        geom.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+        const particles = new THREE.Points(geom, new THREE.PointsMaterial({ color: 0xff2a1b, size: 0.035, transparent: true, opacity: 0.6 }));
+        scene.add(particles);
+
+        // Mouse response
+        let mouseX = 0, mouseY = 0, tgtX = 0, tgtY = 0;
+        window.addEventListener('mousemove', (e) => {
+          mouseX = (e.clientX - window.innerWidth / 2) * 0.0006;
+          mouseY = (e.clientY - window.innerHeight / 2) * 0.0006;
+        });
+
+        window.addEventListener('resize', () => {
+          camera.aspect = window.innerWidth / window.innerHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        let clock = new THREE.Clock();
+        function renderLoop() {
+          requestAnimationFrame(renderLoop);
+          const t = clock.getElapsedTime();
+
+          mainGroup.rotation.y += 0.004;
+          mainGroup.rotation.x += 0.002;
+          mainGroup.position.y = Math.sin(t * 0.8) * 0.12;
+          orbit.rotation.z += 0.008;
+          particles.rotation.y = t * 0.015;
+
+          tgtX += (mouseX - tgtX) * 0.05;
+          tgtY += (mouseY - tgtY) * 0.05;
+          mainGroup.rotation.y += tgtX;
+          mainGroup.rotation.x += tgtY;
+
+          renderer.render(scene, camera);
+        }
+        renderLoop();
+      } catch (e) {
+        console.warn("3D fallback active:", e);
+      }
+    }
+
+    /* ------------------------------------------
+       4. GSAP ANIMATIONS & COUNTERS
+       ------------------------------------------ */
+    function initGSAP() {
+      gsap.registerPlugin(ScrollTrigger);
+
+      gsap.from(".gsap-hero", {
+        opacity: 0,
+        y: 35,
+        stagger: 0.15,
+        duration: 1,
+        ease: "power3.out"
+      });
+
+      gsap.utils.toArray('.gsap-reveal').forEach(el => {
+        gsap.from(el, {
+          scrollTrigger: { trigger: el, start: "top 85%" },
+          opacity: 0,
+          y: 40,
+          duration: 0.8,
+          ease: "power2.out"
+        });
+      });
+
+      document.querySelectorAll('.counter').forEach(c => {
+        const val = +c.getAttribute('data-target');
+        ScrollTrigger.create({
+          trigger: c,
+          start: "top 90%",
+          onEnter: () => gsap.to(c, { innerText: val, duration: 1.8, snap: { innerText: 1 }, ease: "power2.out" }),
+          once: true
+        });
+      });
+    }
+
+    /* ------------------------------------------
+       5. BEFORE / AFTER SLIDER
+       ------------------------------------------ */
+    function initBASlider() {
+      const box = document.getElementById('ba-box');
+      const wrap = document.getElementById('ba-wrap');
+      const bar = document.getElementById('ba-bar');
+      if (!box || !wrap || !bar) return;
+
+      let active = false;
+      const move = (clientX) => {
+        const r = box.getBoundingClientRect();
+        let pct = ((clientX - r.left) / r.width) * 100;
+        pct = Math.max(0, Math.min(pct, 100));
+        wrap.style.width = `${pct}%`;
+        bar.style.left = `${pct}%`;
+      };
+
+      box.addEventListener('mousedown', (e) => { active = true; move(e.clientX); });
+      window.addEventListener('mousemove', (e) => { if (active) move(e.clientX); });
+      window.addEventListener('mouseup', () => active = false);
+
+      box.addEventListener('touchstart', (e) => { active = true; move(e.touches[0].clientX); });
+      window.addEventListener('touchmove', (e) => { if (active) move(e.touches[0].clientX); });
+      window.addEventListener('touchend', () => active = false);
+    }
+
+    /* ------------------------------------------
+       6. GALLERY LIGHTBOX
+       ------------------------------------------ */
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+
+    function showLightbox(idx) {
+      if (lb && lbImg && GALLERY_PICS[idx]) {
+        lbImg.src = GALLERY_PICS[idx];
+        lb.classList.add('active');
+      }
+    }
+    function closeLightbox() {
+      if (lb) lb.classList.remove('active');
+    }
+
+    /* ------------------------------------------
+       7. SCROLL PROGRESS & GENERAL SETUP
+       ------------------------------------------ */
+    function initGeneral() {
+      const nav = document.getElementById('navbar');
+      const topBtn = document.getElementById('back-to-top');
+      const prog = document.getElementById('scroll-progress');
+      const yearEl = document.getElementById('year');
+      if (yearEl) yearEl.innerText = new Date().getFullYear();
+
+      window.addEventListener('scroll', () => {
+        const top = window.scrollY;
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        if (prog) prog.style.width = `${(top / h) * 100}%`;
+        if (nav) nav.classList.toggle('scrolled', top > 40);
+        if (topBtn) topBtn.classList.toggle('visible', top > 500);
+      });
+
+      if (topBtn) topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+      // Mobile Menu Toggle
+      const menuBtn = document.getElementById('menu-btn');
+      const closeBtn = document.getElementById('close-drawer');
+      const drawer = document.getElementById('drawer');
+      const overlay = document.getElementById('overlay');
+
+      function openM() { drawer.classList.add('open'); overlay.classList.add('active'); }
+      window.closeMenu = function() { drawer.classList.remove('open'); overlay.classList.remove('active'); };
+
+      if (menuBtn) menuBtn.addEventListener('click', openM);
+      if (closeBtn) closeBtn.addEventListener('click', closeMenu);
+      if (overlay) overlay.addEventListener('click', closeMenu);
+      document.querySelectorAll('.m-link').forEach(l => l.addEventListener('click', closeMenu));
+    }
+
+    // Init All Modules on Load
+    document.addEventListener('DOMContentLoaded', () => {
+      initDraggableWhatsApp();
+      init3D();
+      initGSAP();
+      initBASlider();
+      initGeneral();
+    });
+  </script>
+</body>
+</html>
